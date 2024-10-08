@@ -33,8 +33,9 @@ In the EvaP Folder add the overriding code:
 ```
 # EvaP/.Vagrantfile.local
 config.vm.provider :libvirt do |l,override|
-  override.vm.box = "generic/ubuntu2204"
+  override.vm.box = "cloud-image/ubuntu-22.04"
   l.memory = 2048
+  l.cpus = 4
   override.vm.provision "shell", path: "deployment/provision_vagrant_vm.sh"
   override.vm.allowed_synced_folder_types = ["sshfs"]
 end
